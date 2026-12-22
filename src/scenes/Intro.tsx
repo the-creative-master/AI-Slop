@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { markSeenIntro } from '../lib/progress'
 import { img } from '../lib/util'
 import { POSTS, type Post } from './posts'
-import { Damage, Fair, Tells, Why, Words } from './SlopSections'
+import { Anatomy, Bingo, CaseStudies, Damage, Economy, Fair, Tells, Timeline, Why, Words } from './SlopSections'
 import './intro.css'
 
 export default function Intro() {
@@ -73,9 +73,14 @@ export default function Intro() {
         ))}
       </ol>
 
+      <Timeline />
+      <Anatomy />
       <Tells />
       <Why />
+      <Economy />
       <Damage />
+      <CaseStudies />
+      <Bingo />
       <Words />
 
       <section className="verdict" ref={verdictRef}>
