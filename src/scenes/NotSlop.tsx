@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
+import ChestIcon from '../components/ChestIcon'
 import { DISCOVERIES, type Discovery } from '../chests/discoveries/discoveries'
+import { CHESTS } from '../lib/chests'
 import { img } from '../lib/util'
 import './notslop.css'
 
@@ -12,6 +14,12 @@ const CLAIMS: Record<Discovery['id'], string> = {
   scroll: 'A scroll turned to charcoal in 79 AD was read from start to finish without being opened.',
   maths: 'A claimed proof of the Riemann hypothesis, written so software can check it line by line.',
 }
+
+const LIMITS = [
+  { title: 'It can’t check itself', body: 'The same confidence that writes a sonnet will cite a paper that doesn’t exist. You have to verify.' },
+  { title: 'It doesn’t know what it’s saying', body: 'No understanding, no memory, no stake in being right.' },
+  { title: 'It needs a human in the loop', body: 'Every good result here had somebody asking, checking and signing their name.' },
+]
 
 export default function NotSlop() {
   useEffect(() => {
@@ -54,6 +62,7 @@ export default function NotSlop() {
                 </p>
                 <h3>{d.title}</h3>
                 <p>{CLAIMS[d.id]}</p>
+                <p className="ns-fine">{d.finePrint}</p>
                 <a href={d.source.url} target="_blank" rel="noreferrer">
                   Source: {d.source.label} ↗
                 </a>
@@ -61,6 +70,37 @@ export default function NotSlop() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="ns-made">
+        <h2>And it made the things in the chests</h2>
+        <p className="ns-lede">
+          Stories, pictures, games, tools and music — all of it made by the same machine, with somebody asking for it.
+        </p>
+        <ul className="ns-chests">
+          {CHESTS.map((c) => (
+            <li key={c.id}>
+              <a href={`#/chest/${c.id}`} style={{ ['--c' as string]: c.color }}>
+                <ChestIcon id={c.id} size={22} />
+                <strong>{c.name}</strong>
+                <span>{c.tagline}</span>
+                <em>Open →</em>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="ns-limits">
+        <h2>What it still can’t do</h2>
+        <div className="ns-limit-grid">
+          {LIMITS.map((l) => (
+            <div key={l.title} className="ns-limit">
+              <h3>{l.title}</h3>
+              <p>{l.body}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="ns-honest">
@@ -78,7 +118,10 @@ export default function NotSlop() {
         <a className="btn btn-gold" href="#/vault">
           Open the six chests →
         </a>
-        <p className="ns-cta-note">Stories, images, games, tools, music and the discoveries above — in the chests.</p>
+        <p className="ns-cta-note">
+          Want to test yourself on the six discoveries first?{' '}
+          <a href="#/chest/discoveries">Open the Discoveries chest →</a>
+        </p>
       </div>
     </div>
   )

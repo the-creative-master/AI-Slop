@@ -47,6 +47,37 @@ export const POSTS: Post[] = [
     source: { label: 'BBC', url: 'https://www.bbc.com/news/articles/cd11gzejgz4o' },
   },
   {
+    kind: 'real',
+    year: '2025',
+    headline: 'A $440,000 government report cited books that don’t exist.',
+    visual: (
+      <div className="mock mock-report">
+        <p className="mock-doc">Targeted Compliance Framework Assurance Review</p>
+        <ul>
+          <li>
+            <span>
+              Crawford, L. B. — <em>The Rule of Law and Administrative Justice in the Welfare State</em>
+            </span>
+            <b>doesn’t exist</b>
+          </li>
+          <li>
+            <span>“Deanna Amato v Commonwealth” — a four-line quote</span>
+            <b>invented</b>
+          </li>
+          <li>
+            <span>Azure OpenAI GPT-4o, used to write it</span>
+            <b>disclosed later</b>
+          </li>
+        </ul>
+        <small>Deloitte repaid the final instalment of the contract.</small>
+      </div>
+    ),
+    source: {
+      label: 'Ars Technica',
+      url: 'https://arstechnica.com/ai/2025/10/deloitte-will-refund-australian-government-for-ai-hallucination-filled-report/',
+    },
+  },
+  {
     kind: 'parody',
     author: 'Amazing Art World',
     avatar: '🎨',
@@ -70,6 +101,26 @@ export const POSTS: Post[] = [
       </div>
     ),
     source: { label: 'Defector', url: 'https://defector.com/the-future-of-e-commerce-is-a-product-whose-name-is-a-boilerplate-ai-generated-apology' },
+  },
+  {
+    kind: 'real',
+    year: '2023',
+    headline: 'Foraging guides sold advice that could kill: taste a mushroom to identify it.',
+    visual: (
+      <div className="mock mock-shop">
+        <div className="thumb">📖</div>
+        <div>
+          <p className="name">The Supreme Mushrooms Books Field Guide of the South-West</p>
+          <p className="stars">★★★★★ · 4,102 ratings</p>
+          <p className="warn">“Identify by smell and taste.”</p>
+          <span className="cart">Add to cart</span>
+        </div>
+      </div>
+    ),
+    source: {
+      label: 'The Guardian',
+      url: 'https://www.theguardian.com/technology/2023/sep/01/mushroom-pickers-urged-to-avoid-foraging-books-on-amazon-that-appear-to-be-written-by-ai',
+    },
   },
   {
     kind: 'parody',
@@ -121,6 +172,14 @@ export const POSTS: Post[] = [
     comments: ['SUCCESSS 💪', 'greaterr 🔥'],
   },
   {
+    kind: 'parody',
+    author: 'History Daily',
+    avatar: '🏛️',
+    text: 'George Washington, but make him sparkle ✨ This is what he would have wanted. Share if you love history 🇺🇸',
+    reactions: '👍 88K · 💬 4,100',
+    comments: ['He would have wanted this', 'Founding father of sparkle', 'the teeth though'],
+  },
+  {
     kind: 'real',
     year: '2024',
     headline: 'A “chocolate experience” sold with dreamy AI art turned out to be a near-empty warehouse.',
@@ -147,5 +206,13 @@ export const POSTS: Post[] = [
     image: { name: 'slop-synergy', alt: 'AI-generated stock photo of office workers in a handshake with far too many hands' },
     reactions: '👍 14 · 💬 1',
     comments: ['whose hand is that'],
+  },
+  {
+    kind: 'parody',
+    author: 'Mindset Legacy',
+    avatar: '🌊',
+    text: 'The ocean doesn’t try. It just arrives. 🌊\n\nA millionaire told me this once.\n\nHere are 9 lessons the ocean taught me about closing deals. 🧵',
+    reactions: '👏 12,004 · 901 comments',
+    comments: ['This resonates', 'Big ocean energy', 'lesson 4 changed my life'],
   },
 ]

@@ -2,7 +2,7 @@
 
 A small interactive site that argues the opposite of its name: **maybe AI isn’t slop at all.**
 
-You start on a parody social feed full of AI slop — some of it invented for this site, some of it real and sourced. Scrolling drains the slop and uncovers a vault of six chests. Open all six and the site ends on a better answer.
+It opens on a choice — two sides, two buttons. **AI is slop** is a parody social feed full of AI slop (some invented for this site, some real and sourced), plus how to spot it and why it happens. **AI is not slop** makes the case with six sourced exhibits, the fine print, and the things in the chests. Both lead to a vault of six chests, and opening all six ends on a better answer.
 
 No backend, no sign-up, no tracking. Everything runs in the browser.
 
@@ -31,8 +31,8 @@ npm test           # vitest, 38 tests
 | Route | What it is |
 | --- | --- |
 | `#/` | The opening: two sides, two buttons — “AI is slop” / “AI is not slop”. |
-| `#/slop` | The slop side: the feed, a word-of-the-year intro, and the verdict. |
-| `#/not-slop` | The other side: the case for AI, in six sourced exhibits. |
+| `#/slop` | The slop side: the feed (13 posts, 6 real and sourced), how to spot it, and why it happens. |
+| `#/not-slop` | The other side: the case for AI — six sourced exhibits with fine print, the chests, and its limits. |
 | `#/vault` | Six chests. Slop drains as you open them. |
 | `#/chest/stories` | Three short tales, a branching story with four endings, and a human-or-AI poem test. |
 | `#/chest/images` | Nine generated pieces with the exact prompts, plus a careful-vs-lazy comparison slider. |

@@ -24,11 +24,11 @@
 .intro-top a {
   font-weight: 700;
   text-decoration: none;
-  color: var(--muted);
+  color: #4a5238;
 }
 
 .intro-top a:hover {
-  color: var(--text);
+  color: #1f260a;
 }
 
 .intro-hero {
@@ -325,6 +325,51 @@
   font-weight: 700;
 }
 
+.mock-shop .warn {
+  color: #c4210f;
+  font-weight: 700;
+}
+
+.mock-report {
+  font-family: Georgia, serif;
+  background: #f7f3e8;
+}
+
+.mock-report .mock-doc {
+  font-weight: 700;
+  border-bottom: 1px solid #999;
+  padding-bottom: 6px;
+  margin: 0 0 10px;
+}
+
+.mock-report ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.mock-report li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted #999;
+}
+
+.mock-report li b {
+  color: #c4210f;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.mock-report small {
+  color: #6b7058;
+  font-family: var(--font-body);
+}
+
 .mock-paper {
   font-family: Georgia, serif;
   background: #f7f3e8;
@@ -422,66 +467,6 @@
   text-transform: uppercase;
   font-size: clamp(2rem, 7vw, 3.6rem);
   text-wrap: balance;
-}
-
-.buried {
-  margin-top: 64px;
-  padding: 36px 20px 40px;
-  border-radius: 28px;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 205, 80, 0.35), transparent 60%), #131028;
-  color: var(--text);
-  opacity: 0;
-  translate: 0 30px;
-}
-
-.verdict.in .buried {
-  animation: rise 0.8s 1.3s forwards;
-}
-
-@keyframes rise {
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-.buried > p {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-}
-
-.buried-chest {
-  width: 190px;
-  margin: 0 auto 18px;
-  animation: rumble 2.8s ease-in-out infinite;
-  filter: drop-shadow(0 0 28px rgba(255, 205, 80, 0.55));
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 205, 80, 0.16), transparent 72%);
-}
-
-@keyframes rumble {
-  0%,
-  70%,
-  100% {
-    rotate: 0deg;
-  }
-
-  74% {
-    rotate: -4deg;
-  }
-
-  78% {
-    rotate: 4deg;
-  }
-
-  82% {
-    rotate: -3deg;
-  }
-
-  86% {
-    rotate: 2deg;
-  }
 }
 
 .slop-meter {

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import ChestArt from '../components/ChestArt'
-import { markSeenIntro, useProgress } from '../lib/progress'
+import { markSeenIntro } from '../lib/progress'
 import { img } from '../lib/util'
 import { POSTS, type Post } from './posts'
+import { Tells, Why } from './SlopSections'
 import './intro.css'
 
 export default function Intro() {
-  const { seenIntro } = useProgress()
   const [seen, setSeen] = useState(0)
   const feedRef = useRef<HTMLOListElement>(null)
   const verdictRef = useRef<HTMLElement>(null)
@@ -44,11 +43,6 @@ export default function Intro() {
         <a className="intro-back" href="#/">
           ← Two sides
         </a>
-        {seenIntro && (
-          <a className="intro-skip" href="#/vault">
-            Skip to the chests →
-          </a>
-        )}
       </div>
 
       <section className="intro-hero">
@@ -79,17 +73,16 @@ export default function Intro() {
         ))}
       </ol>
 
+      <Tells />
+      <Why />
+
       <section className="verdict" ref={verdictRef}>
         <p className="stamp">Verdict: slop</p>
         <h2>Yep. AI makes sloppy things.</h2>
         <p>Some of it is lazy. Some of it is fake. Some of it fools people. No argument here.</p>
-        <div className="buried">
-          <p>…but something is glowing under the pile.</p>
-          <div className="buried-chest">
-            <ChestArt id="discoveries" color="#f6d04d" open={false} slimed />
-          </div>
-          <a className="btn btn-gold" href="#/vault">
-            Dig it up →
+        <div className="verdict-cta">
+          <a className="btn btn-gold" href="#/not-slop">
+            Now see the other side →
           </a>
         </div>
       </section>
