@@ -1,0 +1,160 @@
+.finds {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.find {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  transition: border-color 0.4s;
+}
+
+.find.open {
+  border-color: var(--accent);
+}
+
+.find-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.find h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options button {
+  flex: 1 1 150px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.options button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.options button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.options button.right {
+  opacity: 1;
+  background: rgba(52, 211, 153, 0.2);
+  border-color: #34d399;
+}
+
+.options button.wrong {
+  opacity: 1;
+  background: rgba(255, 111, 147, 0.16);
+  border-color: #ff6f93;
+}
+
+.find-reveal {
+  margin-top: 18px;
+  animation: unfold 0.45s ease-out;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.find-reveal h3 {
+  font-size: 1.45rem;
+  color: var(--accent);
+}
+
+.fine {
+  font-size: 0.92rem;
+  border-left: 3px solid var(--muted);
+  padding-left: 12px;
+  color: var(--muted);
+}
+
+.find-reveal a {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.finds-score {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-top: 28px;
+}
+
+.lens-figure {
+  margin: 0 0 16px;
+}
+
+.lens {
+  position: relative;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: none;
+  background:
+    repeating-linear-gradient(93deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(2deg, rgba(0, 0, 0, 0.35) 0 3px, transparent 3px 17px),
+    radial-gradient(ellipse at 40% 40%, #3b2f27, #140f0d 75%);
+}
+
+.ink {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: clamp(0.95rem, 3.6vw, 1.35rem);
+  letter-spacing: 0.12em;
+  color: #f3dfb4;
+  mask-image: radial-gradient(circle 62px at var(--x) var(--y), #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 62px at var(--x) var(--y), #000 55%, transparent 100%);
+}
+
+.ring {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 18px rgba(246, 208, 77, 0.35);
+  pointer-events: none;
+}
+
+.lens-figure figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 6px;
+  text-align: center;
+}

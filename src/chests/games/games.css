@@ -1,0 +1,264 @@
+.moonbeam,
+.orbit {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.game-help {
+  color: var(--muted);
+}
+
+.level-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.level-dots button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.level-dots button.done {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.level-dots button.here {
+  background: var(--accent);
+  color: #120c24;
+}
+
+.level-dots button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.level-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.board {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #0d0a1c;
+  padding: 6px;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.board .cell {
+  fill: #1b1736;
+}
+
+.board .rock {
+  fill: #5b5675;
+}
+
+.board .beam line {
+  stroke-linecap: round;
+}
+
+.board .beam-glow {
+  stroke: rgba(176, 214, 255, 0.28);
+  stroke-width: 0.22;
+}
+
+.board .beam-core {
+  stroke: #e8f4ff;
+  stroke-width: 0.055;
+  stroke-dasharray: 0.22 0.06;
+  animation: flow 0.9s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -0.56;
+  }
+}
+
+.board .moon {
+  fill: #fdf3c4;
+  filter: drop-shadow(0 0 0.12px #fdf3c4);
+}
+
+.board .moon-shade {
+  fill: #1b1736;
+}
+
+.lantern .paper {
+  fill: #5a3a3a;
+  stroke: #a5706a;
+  stroke-width: 0.03;
+}
+
+.lantern .cap,
+.lantern .rib {
+  fill: none;
+  stroke: #a5706a;
+  stroke-width: 0.035;
+  stroke-linecap: round;
+}
+
+.lantern .halo {
+  fill: transparent;
+  transition: fill 0.3s;
+}
+
+.lantern.lit .halo {
+  fill: rgba(255, 170, 60, 0.3);
+}
+
+.lantern.lit .paper {
+  fill: #ff9f3f;
+  stroke: #ffe1a8;
+}
+
+.lantern.lit .rib,
+.lantern.lit .cap {
+  stroke: #ffe1a8;
+}
+
+.piece {
+  cursor: pointer;
+  outline: none;
+}
+
+.piece .hit {
+  fill: transparent;
+  stroke: rgba(52, 211, 153, 0.35);
+  stroke-width: 0.03;
+  transition: fill 0.15s;
+}
+
+.piece:hover .hit {
+  fill: rgba(52, 211, 153, 0.12);
+}
+
+.piece:focus-visible .hit {
+  stroke: var(--gold);
+  stroke-width: 0.08;
+}
+
+.piece .spinner {
+  transition: transform 0.25s cubic-bezier(0.4, 1.6, 0.6, 1);
+}
+
+.piece .glass {
+  stroke: #9fe8d0;
+  stroke-width: 0.11;
+  stroke-linecap: round;
+}
+
+.piece.splitter .glass {
+  stroke: #c9a8ff;
+  stroke-width: 0.075;
+}
+
+.piece .gem {
+  fill: rgba(201, 168, 255, 0.55);
+  stroke: #e7d8ff;
+  stroke-width: 0.03;
+}
+
+.piece.hinted .hit {
+  stroke: var(--gold);
+  stroke-width: 0.09;
+  animation: hint 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes hint {
+  to {
+    fill: rgba(255, 204, 92, 0.35);
+  }
+}
+
+.board.solved .piece {
+  cursor: default;
+}
+
+.board.solved .piece .hit {
+  stroke: transparent;
+  fill: transparent;
+}
+
+.board-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  min-height: 48px;
+}
+
+.board-status p {
+  margin: 0;
+}
+
+.board-status .win {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.orbit-stage {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.orbit-stage canvas {
+  width: 100%;
+  aspect-ratio: 360 / 560;
+  display: block;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.orbit-over {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 28%;
+  padding: 22px 16px;
+  border-radius: var(--radius);
+  background: rgba(17, 14, 34, 0.92);
+  border: 1px solid var(--line);
+  animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    scale: 0.8;
+    opacity: 0;
+  }
+}
+
+.orbit-over .cause {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 750;
+  margin-bottom: 4px;
+}
+
+.orbit-over .record {
+  color: var(--gold);
+  font-weight: 700;
+}

@@ -1,0 +1,126 @@
+// Generates Moonbeam levels with exactly one solution each.
+// Run: node scripts/make-levels.ts  (writes src/chests/games/levels.ts)
+import { writeFileSync } from 'node:fs'
+import { isSolved, parseLevel, solve, trace } from '../src/chests/games/beam.ts'
+
+interface Spec {
+  name: string
+  size: number
+  mirrors: number
+  splitters: number
+  rocks: number
+  lanterns: number
+}
+
+const SPECS: Spec[] = [
+  { name: 'First light', size: 5, mirrors: 2, splitters: 0, rocks: 0, lanterns: 1 },
+  { name: 'Two lanterns', size: 5, mirrors: 3, splitters: 0, rocks: 1, lanterns: 2 },
+  { name: 'Around the rocks', size: 6, mirrors: 4, splitters: 0, rocks: 4, lanterns: 2 },
+  { name: 'The long way', size: 6, mirrors: 6, splitters: 0, rocks: 3, lanterns: 3 },
+  { name: 'A crystal', size: 6, mirrors: 3, splitters: 1, rocks: 2, lanterns: 3 },
+  { name: 'Fork in the night', size: 7, mirrors: 5, splitters: 1, rocks: 4, lanterns: 3 },
+  { name: 'Twin crystals', size: 7, mirrors: 5, splitters: 2, rocks: 3, lanterns: 4 },
+  { name: 'Harvest moon', size: 7, mirrors: 7, splitters: 2, rocks: 4, lanterns: 5 },
+]
+
+let seed = 20261222
+const random = () => {
+  seed = (seed + 0x6d2b79f5) | 0
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+const int = (n: number) => Math.floor(random() * n)
+
+function attempt(spec: Spec) {
+  const n = spec.size
+  const grid = Array.from({ length: n }, () => Array<string>(n).fill('.'))
+  const free: [number, number][] = []
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) free.push([x, y])
+  const take = () => free.splice(int(free.length), 1)[0]
+
+  const side = int(4)
+  const along = int(n)
+  const [sx, sy, mark] = [
+    [0, along, '>'],
+    [along, 0, 'v'],
+    [n - 1, along, '<'],
+    [along, n - 1, '^'],
+  ][side] as [number, number, string]
+  grid[sy][sx] = mark
+  free.splice(free.findIndex(([x, y]) => x === sx && y === sy), 1)
+
+  const solution = new Map<string, string>()
+  for (let i = 0; i < spec.mirrors + spec.splitters; i++) {
+    const [x, y] = take()
+    const splitter = i >= spec.mirrors
+    const char = random() < 0.5 ? (splitter ? 'S' : '/') : splitter ? 'B' : '\\'
+    grid[y][x] = char
+    solution.set(`${x},${y}`, char)
+  }
+  for (let i = 0; i < spec.rocks; i++) {
+    const [x, y] = take()
+    grid[y][x] = '#'
+  }
+
+  const rows = () => grid.map((r) => r.join(''))
+  const draft = parseLevel(rows())
+  const { segments } = trace(draft, draft.initial)
+  const visited = new Set<string>()
+  for (const [, , x2, y2] of segments) if (x2 % 1 === 0.5 && y2 % 1 === 0.5) visited.add(`${x2 - 0.5},${y2 - 0.5}`)
+  // Every mirror and crystal must take part.
+  if (draft.pieces.some((p) => !visited.has(`${p.x},${p.y}`))) return null
+
+  const spots = free.filter(([x, y]) => visited.has(`${x},${y}`) && Math.abs(x - sx) + Math.abs(y - sy) > 1)
+  const chosen: [number, number][] = []
+  while (chosen.length < spec.lanterns && spots.length) {
+    const [x, y] = spots.splice(int(spots.length), 1)[0]
+    if (chosen.every(([a, b]) => Math.abs(a - x) + Math.abs(b - y) > 2)) chosen.push([x, y])
+  }
+  if (chosen.length < spec.lanterns) return null
+  chosen.forEach(([x, y]) => (grid[y][x] = 'o'))
+
+  const solutions = solve(parseLevel(rows()))
+  if (solutions.length !== 1) return null
+
+  // Start with most pieces turned the wrong way, and never already solved.
+  const pieces = [...solution.keys()]
+  const wrong = new Set<string>()
+  const flips = Math.max(1, Math.ceil(pieces.length * 0.6))
+  while (wrong.size < flips) wrong.add(pieces[int(pieces.length)])
+  const swap: Record<string, string> = { '/': '\\', '\\': '/', S: 'B', B: 'S' }
+  wrong.forEach((key) => {
+    const [x, y] = key.split(',').map(Number)
+    grid[y][x] = swap[grid[y][x]]
+  })
+  const level = parseLevel(rows())
+  if (isSolved(level, level.initial)) return null
+  if (trace(level, level.initial).lit.filter(Boolean).length === spec.lanterns) return null
+
+  const pathLength = trace(level, solutions[0]).segments.length
+  return { rows: rows(), score: pathLength }
+}
+
+const levels = SPECS.map((spec) => {
+  let best: { rows: string[]; score: number } | null = null
+  let found = 0
+  for (let i = 0; i < 2_000_000 && found < 60; i++) {
+    const candidate = attempt(spec)
+    if (!candidate) continue
+    found++
+    if (!best || candidate.score > best.score) best = candidate
+  }
+  if (!best) throw new Error(`No level found for "${spec.name}"`)
+  console.log(spec.name, `(${found} candidates, path ${best.score})`)
+  console.log(best.rows.join('\n'))
+  return { name: spec.name, rows: best.rows }
+})
+
+const body = levels
+  .map((l) => `  {\n    name: ${JSON.stringify(l.name)},\n    rows: [\n${l.rows.map((r) => `      ${JSON.stringify(r)},`).join('\n')}\n    ],\n  },`)
+  .join('\n')
+
+writeFileSync(
+  new URL('../src/chests/games/levels.ts', import.meta.url),
+  `// Generated by scripts/make-levels.ts. Each level has exactly one solution.\nexport const LEVELS: { name: string; rows: string[] }[] = [\n${body}\n]\n`,
+)
