@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { markSeenIntro } from '../lib/progress'
 import { img } from '../lib/util'
 import { POSTS, type Post } from './posts'
-import { Tells, Why } from './SlopSections'
+import { Damage, Fair, Tells, Why, Words } from './SlopSections'
 import './intro.css'
 
 export default function Intro() {
@@ -75,17 +75,16 @@ export default function Intro() {
 
       <Tells />
       <Why />
+      <Damage />
+      <Words />
 
       <section className="verdict" ref={verdictRef}>
         <p className="stamp">Verdict: slop</p>
         <h2>Yep. AI makes sloppy things.</h2>
         <p>Some of it is lazy. Some of it is fake. Some of it fools people. No argument here.</p>
-        <div className="verdict-cta">
-          <a className="btn btn-gold" href="#/not-slop">
-            Now see the other side →
-          </a>
-        </div>
       </section>
+
+      <Fair />
 
       <div className="slop-meter" role="progressbar" aria-label="Slop-o-meter" aria-valuenow={level} aria-valuemin={0} aria-valuemax={100}>
         <span>Slop-o-meter</span>

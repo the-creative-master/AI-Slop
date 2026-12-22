@@ -128,3 +128,138 @@
     grid-template-columns: 1fr;
   }
 }
+
+.damage-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.damage-stat {
+  background: #1f260a;
+  color: #e6efc0;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: left;
+}
+
+.damage-stat b {
+  display: block;
+  font-family: var(--font-meme);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #a6ff2e;
+  margin-bottom: 4px;
+}
+
+.damage-stat span {
+  font-size: 0.82rem;
+}
+
+.damage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  text-align: left;
+}
+
+.damage-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  background: #fff;
+  border: 3px solid #1f260a;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 6px 6px 0 #1f260a;
+}
+
+.damage-list h3 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.damage-list p {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: #4a5238;
+}
+
+.damage-list a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1f260a;
+  text-decoration: underline;
+}
+
+.damage-meta {
+  color: #6b7058;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 4px;
+}
+
+.words-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.words-list li {
+  background: #fff;
+  border: 3px solid #1f260a;
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 6px 6px 0 #1f260a;
+}
+
+.words-list .word {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.2rem;
+}
+
+.words-list .part {
+  color: #6b7058;
+  font-style: italic;
+  font-size: 0.95rem;
+  margin-left: 6px;
+}
+
+.words-list p {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: #4a5238;
+}
+
+.words-list .word-src {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #6b7058;
+}
+
+.fair {
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .damage-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .damage-list {
+    grid-template-columns: 1fr;
+  }
+}

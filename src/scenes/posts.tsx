@@ -163,6 +163,43 @@ export const POSTS: Post[] = [
     source: { label: 'Ars Technica', url: 'https://arstechnica.com/ai/2025/05/chicago-sun-times-prints-summer-reading-list-full-of-fake-books/' },
   },
   {
+    kind: 'real',
+    year: '2024',
+    headline: 'A news app with 50 million users published a shooting that never happened.',
+    visual: (
+      <div className="mock mock-news">
+        <p className="mock-kicker">New Jersey Insight</p>
+        <h4>Christmas Day Tragedy Strikes Bridgeton, New Jersey</h4>
+        <p className="mock-body">A “local resident” was found dead on West Broad Street, the article said.</p>
+        <p className="mock-false">Bridgeton police: “entirely false.”</p>
+        <small>At least 40 misleading or erroneous stories since 2021, Reuters found.</small>
+      </div>
+    ),
+    source: {
+      label: 'Ars Technica',
+      url: 'https://arstechnica.com/tech-policy/2024/06/top-news-app-caught-sharing-fake-ai-news-based-on-ai-summaries/',
+    },
+  },
+  {
+    kind: 'real',
+    year: '2024',
+    headline: 'One AI image post reached 40 million people. Almost none of them followed the page.',
+    visual: (
+      <div className="mock mock-feed">
+        <p className="mock-kicker">Cafehailee · AI-generated kitchen</p>
+        <div className="mock-img" aria-hidden="true">
+          🏝️
+        </div>
+        <p className="mock-big">40,000,000 views</p>
+        <small>125 pages studied, median 81,000 followers each.</small>
+      </div>
+    ),
+    source: {
+      label: 'HKS Misinformation Review',
+      url: 'https://misinforeview.hks.harvard.edu/article/how-spammers-and-scammers-leverage-ai-generated-images-on-facebook-for-audience-growth/',
+    },
+  },
+  {
     kind: 'parody',
     author: 'Grindset Mindset',
     avatar: '🦅',

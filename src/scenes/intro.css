@@ -510,3 +510,78 @@
   min-width: 3em;
   text-align: right;
 }
+
+.mock-news {
+  font-family: Georgia, serif;
+  background: #f7f3e8;
+}
+
+.mock-news .mock-kicker {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7058;
+  margin: 0 0 6px;
+}
+
+.mock-news h4 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #333;
+  padding-bottom: 6px;
+}
+
+.mock-news .mock-body {
+  margin: 0 0 8px;
+}
+
+.mock-news .mock-false {
+  display: inline-block;
+  background: #c4210f;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 10px;
+  margin: 0 0 8px;
+}
+
+.mock-news small {
+  color: #6b7058;
+  font-family: var(--font-body);
+}
+
+.mock-feed {
+  text-align: center;
+}
+
+.mock-feed .mock-kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7058;
+  margin: 0 0 8px;
+}
+
+.mock-feed .mock-img {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffd0f0, #a6ff2e);
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.mock-feed .mock-big {
+  font-family: var(--font-meme);
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0 0 4px;
+  color: #1f260a;
+}
+
+.mock-feed small {
+  color: #6b7058;
+}
