@@ -26,6 +26,28 @@ Tests:
 npm test           # vitest, 38 tests
 ```
 
+## Deploy it
+
+The site deploys with GitHub Pages using the **Deploy from a branch** source:
+the built bundle lives in `docs/` on the `arena/cdb296ae-ai-slop` branch.
+The live site is at **https://the-creative-master.github.io/AI-Slop/**.
+
+To publish content changes:
+
+```bash
+npm run build
+rm -rf docs && mkdir docs && cp -r dist/. docs/
+git add docs && git commit -m "Publish site" && git push
+```
+
+GitHub Pages configuration (repo **Settings → Pages**):
+
+- Source: **Deploy from a branch**
+- Branch: `arena/cdb296ae-ai-slop`, folder **`/docs`**
+
+(The first enable has to be clicked in the GitHub UI — the API refuses
+first-time Pages enablement to integration tokens.)
+
 ## What’s inside
 
 | Route | What it is |
