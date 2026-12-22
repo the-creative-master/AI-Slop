@@ -40,11 +40,16 @@ export default function Intro() {
 
   return (
     <div className="intro">
-      {seenIntro && (
-        <a className="intro-skip" href="#/vault">
-          Skip to the chests →
+      <div className="intro-top">
+        <a className="intro-back" href="#/">
+          ← Two sides
         </a>
-      )}
+        {seenIntro && (
+          <a className="intro-skip" href="#/vault">
+            Skip to the chests →
+          </a>
+        )}
+      </div>
 
       <section className="intro-hero">
         <p className="slop-logo" aria-label="AI Slop">

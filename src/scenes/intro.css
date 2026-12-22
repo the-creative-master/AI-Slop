@@ -10,11 +10,25 @@
   overflow-x: hidden;
 }
 
-.intro-skip {
+.intro-top {
   position: absolute;
-  top: 14px;
-  right: 16px;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+}
+
+.intro-top a {
   font-weight: 700;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.intro-top a:hover {
+  color: var(--text);
 }
 
 .intro-hero {

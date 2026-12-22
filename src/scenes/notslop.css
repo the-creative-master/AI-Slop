@@ -1,0 +1,155 @@
+.notslop {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 56px 20px 88px;
+}
+
+.ns-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ns-eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ns-head h1 {
+  font-size: clamp(2.8rem, 9vw, 5rem);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.ns-lede {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 560px;
+  margin: 0 auto 18px;
+}
+
+.ns-switch {
+  color: var(--slime);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ns-switch:hover {
+  text-decoration: underline;
+}
+
+.ns-hero {
+  margin: 0 0 56px;
+}
+
+.ns-hero img {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.ns-hero figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.ns-case h2,
+.ns-honest h2 {
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.ns-exhibits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ns-exhibit {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ns-num {
+  font-family: var(--font-meme);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.ns-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 4px;
+}
+
+.ns-exhibit h3 {
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+}
+
+.ns-exhibit p {
+  margin: 0 0 8px;
+}
+
+.ns-exhibit a {
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ns-honest {
+  margin-top: 56px;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ns-honest p:last-child {
+  margin-bottom: 0;
+}
+
+.ns-honest a {
+  color: var(--slime);
+  font-weight: 700;
+}
+
+.ns-cta {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.ns-cta-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .ns-exhibit {
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+  }
+
+  .ns-num {
+    font-size: 1.3rem;
+  }
+}

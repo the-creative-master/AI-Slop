@@ -30,7 +30,9 @@ npm test           # vitest, 38 tests
 
 | Route | What it is |
 | --- | --- |
-| `#/` | The slop feed, a word-of-the-year intro, and the verdict. |
+| `#/` | The opening: two sides, two buttons — “AI is slop” / “AI is not slop”. |
+| `#/slop` | The slop side: the feed, a word-of-the-year intro, and the verdict. |
+| `#/not-slop` | The other side: the case for AI, in six sourced exhibits. |
 | `#/vault` | Six chests. Slop drains as you open them. |
 | `#/chest/stories` | Three short tales, a branching story with four endings, and a human-or-AI poem test. |
 | `#/chest/images` | Nine generated pieces with the exact prompts, plus a careful-vs-lazy comparison slider. |
