@@ -28,25 +28,24 @@ npm test           # vitest, 38 tests
 
 ## Deploy it
 
-The site deploys with GitHub Pages using the **Deploy from a branch** source:
-the built bundle lives in `docs/` on the `arena/cdb296ae-ai-slop` branch.
-The live site is at **https://the-creative-master.github.io/AI-Slop/**.
+The published site is the **repo root**: `index.html`, `assets/`, `img/` and
+`favicon.svg` sit at the top level (the development entry is `app.html`, so the
+built `index.html` never collides with it). GitHub Pages can serve a branch
+root directly.
 
-To publish content changes:
+To publish changes:
 
 ```bash
-npm run build
-rm -rf docs && mkdir docs && cp -r dist/. docs/
-git add docs && git commit -m "Publish site" && git push
+npm run deploy   # build, then write the site to the repo root
+git add -A && git commit -m "Publish site" && git push
 ```
 
 GitHub Pages configuration (repo **Settings → Pages**):
 
 - Source: **Deploy from a branch**
-- Branch: `arena/cdb296ae-ai-slop`, folder **`/docs`**
+- Branch: whichever branch you deploy from, folder: **`/`** (root)
 
-(The first enable has to be clicked in the GitHub UI — the API refuses
-first-time Pages enablement to integration tokens.)
+That is the whole setup — root folder, no `/docs` needed.
 
 ## What’s inside
 
