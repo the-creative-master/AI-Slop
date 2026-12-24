@@ -26,6 +26,27 @@ Tests:
 npm test           # vitest, 38 tests
 ```
 
+## Deploy it
+
+The published site is the **repo root**: `index.html`, `assets/`, `img/` and
+`favicon.svg` sit at the top level (the development entry is `app.html`, so the
+built `index.html` never collides with it). GitHub Pages can serve a branch
+root directly.
+
+To publish changes:
+
+```bash
+npm run deploy   # build, then write the site to the repo root
+git add -A && git commit -m "Publish site" && git push
+```
+
+GitHub Pages configuration (repo **Settings → Pages**):
+
+- Source: **Deploy from a branch**
+- Branch: whichever branch you deploy from, folder: **`/`** (root)
+
+That is the whole setup — root folder, no `/docs` needed.
+
 ## What’s inside
 
 | Route | What it is |
